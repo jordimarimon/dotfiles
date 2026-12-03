@@ -1,0 +1,13 @@
+[user]
+	email = jordi.marimon@hooba.com
+	name = Jordi Marimon
+	signingkey = ~/.ssh/id_bitbucket.pub
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[url "git@ssh.bitbucket.org:"]
+	insteadOf = https://bitbucket.org/

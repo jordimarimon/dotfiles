@@ -1,3 +1,7 @@
+[user]
+	email = jordimarimon7@gmail.com
+	name = Jordi Marimon
+
 [core]
 	editor = nvim
 	excludesfile = ~/.config/git/ignore
@@ -31,9 +35,51 @@
 	postBuffer = 500M
 	maxRequestBuffer = 100M
 
-[user]
-	email = jordimarimon7@gmail.com
-	name = Jordi Marimon
+[push]
+	default = current
+	followTags = true
+	autoSetupRemote = true
+
+[init]
+	defaultBranch = main
+
+[pull]
+	default = current
+	rebase = true
+
+[rebase]
+	autoStash = true
+	missingCommitsCheck = warn
+
+[merge]
+	conflictstyle = zdiff3
+	tool = nvimdiff
+
+[mergetool "nvimdiff"]
+	path = nvim
+	cmd = nvim -d $LOCAL $MERGED $REMOTE -c '$wincmd w' -c 'wincmd J'
+
+[diff]
+	colorMoved = default
+	tool = nvim_difftool
+	algorithm = histogram
+	submodule = log
+
+[difftool]
+	prompt = true
+	trustExitCode = true
+
+[difftool "nvim_difftool"]
+	cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
+
+[submodule]
+	recurse = true
+
+[blame]
+	ignoreRevsFile = :(optional).git-blame-ignore-revs
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 
 [alias]
 	alias="!git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =\\ / | grep -v ^'alias ' | sort"
@@ -85,47 +131,5 @@
 	first="!git rev-list --max-parents=0 HEAD | xargs git show -s --format=%ai"
 	wta="worktree add"
 
-[push]
-	default = current
-	followTags = true
-	autoSetupRemote = true
-
-[init]
-	defaultBranch = main
-
-[pull]
-	default = current
-	rebase = true
-
-[rebase]
-	autoStash = true
-	missingCommitsCheck = warn
-
-[merge]
-	conflictstyle = zdiff3
-	tool = nvimdiff
-
-[mergetool "nvimdiff"]
-	path = nvim
-	cmd = nvim -d $LOCAL $MERGED $REMOTE -c '$wincmd w' -c 'wincmd J'
-
-[diff]
-	colorMoved = default
-	tool = nvim_difftool
-	algorithm = histogram
-	submodule = log
-
-[difftool]
-	prompt = true
-	trustExitCode = true
-
-[difftool "nvim_difftool"]
-	cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
-
-[submodule]
-	recurse = true
-
-[blame]
-	ignoreRevsFile = :(optional).git-blame-ignore-revs
-[url "git@ssh.bitbucket.org:"]
-	insteadOf = https://bitbucket.org/
+[includeIf "gitdir:~/Hooba/"]
+	path = ~/.config/git/hooba_config
