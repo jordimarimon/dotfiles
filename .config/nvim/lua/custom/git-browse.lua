@@ -19,6 +19,7 @@ local remote_patterns = {
     { "^https://%w*@(.*)", "https://%1" },
     { "^git@(.*)", "https://%1" },
     { ":%d+", "" },
+    { "^https://ssh%.bitbucket%.org/", "https://bitbucket.org/" },
     { "%.git$", "" },
 }
 
