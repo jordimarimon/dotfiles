@@ -85,6 +85,19 @@ fi
 # Export helper functions
 . $HOME/Scripts/utils.sh
 
+# NVM
+[ -s "$HOME/.config/nvm/nvm.sh" ] && \. "$HOME/.config/nvm/nvm.sh"
+
+# PyEnv
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+# SDKMAN
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# ghcup
+[ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env"
+
 # Aliases
 alias gc='/usr/bin/git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'
 alias g="git"
